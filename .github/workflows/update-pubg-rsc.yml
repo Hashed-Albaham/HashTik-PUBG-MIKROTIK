@@ -2,7 +2,6 @@ name: Update PUBG Mobile MikroTik RSC
 
 on:
   schedule:
-    # 00:00 UTC = 03:00 AM Yemen / KSA (UTC+3)
     - cron: '0 0 * * *'
   workflow_dispatch:
 
