@@ -1,0 +1,18 @@
+:log info "HashTik-APP-INSTAGRAM: Starting sync (14 domains + 0 CIDRs | Built 2026-12-13 18:33:20 UTC+3)...";
+/ip firewall address-list remove [find list="APP-INSTAGRAM-TMP" dynamic=no];
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="instagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="www.instagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="i.instagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="graph.instagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="b.i.instagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="edge-chat.instagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="cdninstagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="scontent.cdninstagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="static.cdninstagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="igcdn.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="ig.me" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="threads.net" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="www.threads.net" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="threads.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
+:local rosVer [/system resource get version]; :if ([:tonum [:pick $rosVer 0 [:find $rosVer "."]]] >= 7) do={ :local subCmd [:parse "/ip firewall address-list set [find list=\"APP-INSTAGRAM-TMP\" dynamic=no address~\"[a-z]\"] match-subdomain=yes;"]; $subCmd; };
+:local newCount [:len [/ip firewall address-list find list="APP-INSTAGRAM-TMP" dynamic=no]]; :if ($newCount >= 9) do={ /ip firewall address-list remove [find list="APP-INSTAGRAM" dynamic=no comment="HashTik-APP-INSTAGRAM"]; :foreach i in=[/ip firewall address-list find list="APP-INSTAGRAM-TMP" dynamic=no] do={ :do { /ip firewall address-list set $i list="APP-INSTAGRAM" comment="HashTik-APP-INSTAGRAM"; } on-error={ /ip firewall address-list remove $i; }; }; /ip firewall address-list remove [find list="APP-INSTAGRAM-TMP" dynamic=no]; :log info ("HashTik-APP-INSTAGRAM: Sync complete (" . $newCount . " entries)."); } else={ /ip firewall address-list remove [find list="APP-INSTAGRAM-TMP" dynamic=no]; :log warning "HashTik-APP-INSTAGRAM: Sync aborted (incomplete load), kept active list intact."; };
