@@ -1,0 +1,39 @@
+name: Update PUBG Mobile MikroTik RSC
+
+on:
+  schedule:
+    # 00:00 UTC = 03:00 AM Yemen / KSA (UTC+3)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-rsc:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate pubg-mobile.rsc
+        run: python scripts/generate_pubg_rsc.py
+
+      - name: Commit and push updated RSC
+        run: |
+          git config user.name "HashTik Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add pubg-mobile.rsc
+          if git diff --staged --quiet; then
+            echo "No changes in IP ranges today."
+          else
+            git commit -m "chore: update pubg-mobile.rsc ($(TZ='Asia/Aden' date +'%Y-%m-%d %H:%M %Z'))"
+            git pull --rebase origin main
+            git push origin main
+          fi
