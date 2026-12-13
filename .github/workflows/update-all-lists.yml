@@ -1,0 +1,38 @@
+name: Update All MikroTik App Lists
+
+on:
+  schedule:
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-all-rsc:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate all RSC files
+        run: python scripts/generate_all_rsc.py
+
+      - name: Commit and push updated RSC files
+        run: |
+          git config user.name "HashTik Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add rsc/*.rsc
+          if git diff --staged --quiet; then
+            echo "No changes in app lists today."
+          else
+            git commit -m "chore: update app address-lists ($(TZ='Asia/Aden' date +'%Y-%m-%d %H:%M %Z'))"
+            git pull --rebase origin main
+            git push origin main
+          fi
