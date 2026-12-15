@@ -1,4 +1,4 @@
-:log info "HashTik-APP-SOCIAL-ALL: Starting sync (114 domains + 170 CIDRs | Built 2026-12-14 13:57:31 UTC+3)...";
+:log info "HashTik-APP-SOCIAL-ALL: Starting sync (114 domains + 174 CIDRs | Built 2026-12-15 19:57:53 UTC+3)...";
 /ip firewall address-list remove [find list="APP-SOCIAL-ALL-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address="facebook.com" comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address="www.facebook.com" comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
@@ -167,7 +167,8 @@
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.41.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.42.0/23 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.44.0/22 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
-:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.48.0/22 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.48.0/23 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.51.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.52.0/23 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.56.0/22 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.60.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
@@ -199,8 +200,11 @@
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.188.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.196.0/23 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.199.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
-:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.200.0/21 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
-:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.208.0/21 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.200.0/22 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.204.0/23 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.209.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.210.0/23 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.212.0/22 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.216.0/22 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.222.0/23 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=71.18.224.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
@@ -285,4 +289,4 @@
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=208.104.202.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=208.117.224.0/19 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address=216.239.60.0/24 comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
-:local newCount [:len [/ip firewall address-list find list="APP-SOCIAL-ALL-TMP" dynamic=no]]; :if ($newCount >= 198) do={ /ip firewall address-list remove [find list="APP-SOCIAL-ALL" dynamic=no comment="HashTik-APP-SOCIAL-ALL"]; :foreach i in=[/ip firewall address-list find list="APP-SOCIAL-ALL-TMP" dynamic=no] do={ :do { /ip firewall address-list set $i list="APP-SOCIAL-ALL" comment="HashTik-APP-SOCIAL-ALL"; } on-error={ /ip firewall address-list remove $i; }; }; /ip firewall address-list remove [find list="APP-SOCIAL-ALL-TMP" dynamic=no]; :log info ("HashTik-APP-SOCIAL-ALL: Sync complete (" . $newCount . " entries)."); } else={ /ip firewall address-list remove [find list="APP-SOCIAL-ALL-TMP" dynamic=no]; :log warning "HashTik-APP-SOCIAL-ALL: Sync aborted (incomplete load), kept active list intact."; };
+:local newCount [:len [/ip firewall address-list find list="APP-SOCIAL-ALL-TMP" dynamic=no]]; :if ($newCount >= 201) do={ /ip firewall address-list remove [find list="APP-SOCIAL-ALL" dynamic=no comment="HashTik-APP-SOCIAL-ALL"]; :foreach i in=[/ip firewall address-list find list="APP-SOCIAL-ALL-TMP" dynamic=no] do={ :do { /ip firewall address-list set $i list="APP-SOCIAL-ALL" comment="HashTik-APP-SOCIAL-ALL"; } on-error={ /ip firewall address-list remove $i; }; }; /ip firewall address-list remove [find list="APP-SOCIAL-ALL-TMP" dynamic=no]; :log info ("HashTik-APP-SOCIAL-ALL: Sync complete (" . $newCount . " entries)."); } else={ /ip firewall address-list remove [find list="APP-SOCIAL-ALL-TMP" dynamic=no]; :log warning "HashTik-APP-SOCIAL-ALL: Sync aborted (incomplete load), kept active list intact."; };
