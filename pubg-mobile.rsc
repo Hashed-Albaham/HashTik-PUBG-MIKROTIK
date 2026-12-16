@@ -1,4 +1,4 @@
-:log info "HashTik-PUBG: Syncing address-lists (537 PUBG-GAME + 176 GAME-CLOUD-REGIONS + 10 PUBG-UPDATE | Built 2026-12-15 20:50:48 UTC+3)...";
+:log info "HashTik-PUBG: Syncing address-lists (537 PUBG-GAME + 176 GAME-CLOUD-REGIONS + 10 PUBG-UPDATE | Built 2026-12-16 13:44:11 UTC+3)...";
 :do { /ip firewall address-list remove [find list="PUBG-GAME" dynamic=no]; } on-error={};
 :do { /ip firewall address-list remove [find list="GAME-CLOUD-REGIONS" dynamic=no]; } on-error={};
 :do { /ip firewall address-list remove [find list="PUBG-UPDATE" dynamic=no]; } on-error={};
