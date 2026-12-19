@@ -1,4 +1,4 @@
-:log info "HashTik-PUBG: Syncing address-lists (535 PUBG-GAME + 176 GAME-CLOUD-REGIONS + 10 PUBG-UPDATE | Built 2026-12-18 06:28:40 UTC+3)...";
+:log info "HashTik-PUBG: Syncing address-lists (537 PUBG-GAME + 176 GAME-CLOUD-REGIONS + 10 PUBG-UPDATE | Built 2026-12-19 06:24:03 UTC+3)...";
 :do { /ip firewall address-list remove [find list="PUBG-GAME" dynamic=no]; } on-error={};
 :do { /ip firewall address-list remove [find list="GAME-CLOUD-REGIONS" dynamic=no]; } on-error={};
 :do { /ip firewall address-list remove [find list="PUBG-UPDATE" dynamic=no]; } on-error={};
@@ -102,6 +102,7 @@
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.175.0/24 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.189.0/24 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.190.0/24 comment="HashTik-PUBG"; } on-error={};
+:do { /ip firewall address-list add list="PUBG-GAME" address=43.146.212.0/24 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.152.0.0/21 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.152.8.0/24 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.152.10.0/23 comment="HashTik-PUBG"; } on-error={};
@@ -262,6 +263,7 @@
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.170.216.0/21 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.170.246.0/23 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.171.128.0/18 comment="HashTik-PUBG"; } on-error={};
+:do { /ip firewall address-list add list="PUBG-GAME" address=43.171.224.0/19 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.172.0.0/17 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.172.128.0/18 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.172.192.0/19 comment="HashTik-PUBG"; } on-error={};
