@@ -1,4 +1,4 @@
-:log info "HashTik-APP-TIKTOK: Starting sync (25 domains + 119 CIDRs | Built 2026-12-19 05:31:15 UTC+3)...";
+:log info "HashTik-APP-TIKTOK: Starting sync (25 domains + 120 CIDRs | Built 2026-12-20 05:14:59 UTC+3)...";
 /ip firewall address-list remove [find list="APP-TIKTOK-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address="tiktok.com" comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address="www.tiktok.com" comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
@@ -143,6 +143,7 @@
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address=147.160.184.0/24 comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address=147.160.190.0/24 comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address=180.240.234.0/23 comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
+:do { /ip firewall address-list add list=APP-TIKTOK-TMP address=192.64.15.0/24 comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address=199.103.24.0/23 comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address=202.52.240.0/21 comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
-:local newCount [:len [/ip firewall address-list find list="APP-TIKTOK-TMP" dynamic=no]]; :if ($newCount >= 100) do={ /ip firewall address-list remove [find list="APP-TIKTOK" dynamic=no comment="HashTik-APP-TIKTOK"]; :foreach i in=[/ip firewall address-list find list="APP-TIKTOK-TMP" dynamic=no] do={ :do { /ip firewall address-list set $i list="APP-TIKTOK" comment="HashTik-APP-TIKTOK"; } on-error={ /ip firewall address-list remove $i; }; }; /ip firewall address-list remove [find list="APP-TIKTOK-TMP" dynamic=no]; :log info ("HashTik-APP-TIKTOK: Sync complete (" . $newCount . " entries)."); } else={ /ip firewall address-list remove [find list="APP-TIKTOK-TMP" dynamic=no]; :log warning "HashTik-APP-TIKTOK: Sync aborted (incomplete load), kept active list intact."; };
+:local newCount [:len [/ip firewall address-list find list="APP-TIKTOK-TMP" dynamic=no]]; :if ($newCount >= 101) do={ /ip firewall address-list remove [find list="APP-TIKTOK" dynamic=no comment="HashTik-APP-TIKTOK"]; :foreach i in=[/ip firewall address-list find list="APP-TIKTOK-TMP" dynamic=no] do={ :do { /ip firewall address-list set $i list="APP-TIKTOK" comment="HashTik-APP-TIKTOK"; } on-error={ /ip firewall address-list remove $i; }; }; /ip firewall address-list remove [find list="APP-TIKTOK-TMP" dynamic=no]; :log info ("HashTik-APP-TIKTOK: Sync complete (" . $newCount . " entries)."); } else={ /ip firewall address-list remove [find list="APP-TIKTOK-TMP" dynamic=no]; :log warning "HashTik-APP-TIKTOK: Sync aborted (incomplete load), kept active list intact."; };
