@@ -1,4 +1,4 @@
-:log info "HashTik-APP-INSTAGRAM: Starting sync (14 domains + 0 CIDRs | Built 2026-12-20 05:14:59 UTC+3)...";
+:log info "HashTik-APP-INSTAGRAM: Starting sync (14 domains + 0 CIDRs | Built 2026-12-21 05:31:28 UTC+3)...";
 /ip firewall address-list remove [find list="APP-INSTAGRAM-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="instagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-INSTAGRAM-TMP address="www.instagram.com" comment="HashTik-APP-INSTAGRAM-TMP"; } on-error={};
