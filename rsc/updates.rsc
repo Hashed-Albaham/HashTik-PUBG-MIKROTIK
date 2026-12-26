@@ -1,4 +1,4 @@
-:log info "HashTik-APP-UPDATES: Starting sync (53 domains + 0 CIDRs | Built 2026-12-25 06:19:32 UTC+3)...";
+:log info "HashTik-APP-UPDATES: Starting sync (53 domains + 0 CIDRs | Built 2026-12-26 06:17:09 UTC+3)...";
 /ip firewall address-list remove [find list="APP-UPDATES-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-UPDATES-TMP address="play.googleapis.com" comment="HashTik-APP-UPDATES-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-UPDATES-TMP address="play.google.com" comment="HashTik-APP-UPDATES-TMP"; } on-error={};
