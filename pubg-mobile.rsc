@@ -1,4 +1,4 @@
-:log info "HashTik-PUBG: Syncing address-lists (534 PUBG-GAME + 176 GAME-CLOUD-REGIONS + 10 PUBG-UPDATE | Built 2026-12-28 07:07:48 UTC+3)...";
+:log info "HashTik-PUBG: Syncing address-lists (532 PUBG-GAME + 177 GAME-CLOUD-REGIONS + 10 PUBG-UPDATE | Built 2026-12-29 08:28:37 UTC+3)...";
 :do { /ip firewall address-list remove [find list="PUBG-GAME" dynamic=no]; } on-error={};
 :do { /ip firewall address-list remove [find list="GAME-CLOUD-REGIONS" dynamic=no]; } on-error={};
 :do { /ip firewall address-list remove [find list="PUBG-UPDATE" dynamic=no]; } on-error={};
@@ -84,9 +84,7 @@
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.80.0/22 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.84.0/23 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.87.0/24 comment="HashTik-PUBG"; } on-error={};
-:do { /ip firewall address-list add list="PUBG-GAME" address=43.146.88.0/22 comment="HashTik-PUBG"; } on-error={};
-:do { /ip firewall address-list add list="PUBG-GAME" address=43.146.92.0/24 comment="HashTik-PUBG"; } on-error={};
-:do { /ip firewall address-list add list="PUBG-GAME" address=43.146.95.0/24 comment="HashTik-PUBG"; } on-error={};
+:do { /ip firewall address-list add list="PUBG-GAME" address=43.146.88.0/21 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.96.0/21 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.104.0/23 comment="HashTik-PUBG"; } on-error={};
 :do { /ip firewall address-list add list="PUBG-GAME" address=43.146.106.0/24 comment="HashTik-PUBG"; } on-error={};
@@ -604,6 +602,7 @@
 :do { /ip firewall address-list add list="GAME-CLOUD-REGIONS" address=15.220.152.0/21 comment="HashTik-CLOUD:AWS-Frankfurt"; } on-error={};
 :do { /ip firewall address-list add list="GAME-CLOUD-REGIONS" address=16.15.20.0/22 comment="HashTik-CLOUD:AWS-Frankfurt"; } on-error={};
 :do { /ip firewall address-list add list="GAME-CLOUD-REGIONS" address=16.214.28.0/22 comment="HashTik-CLOUD:AWS-Frankfurt"; } on-error={};
+:do { /ip firewall address-list add list="GAME-CLOUD-REGIONS" address=16.214.60.0/22 comment="HashTik-CLOUD:AWS-Frankfurt"; } on-error={};
 :do { /ip firewall address-list add list="GAME-CLOUD-REGIONS" address=18.89.0.0/18 comment="HashTik-CLOUD:AWS-Frankfurt"; } on-error={};
 :do { /ip firewall address-list add list="GAME-CLOUD-REGIONS" address=18.96.32.0/19 comment="HashTik-CLOUD:AWS-Frankfurt"; } on-error={};
 :do { /ip firewall address-list add list="GAME-CLOUD-REGIONS" address=18.153.0.0/16 comment="HashTik-CLOUD:AWS-Frankfurt"; } on-error={};
