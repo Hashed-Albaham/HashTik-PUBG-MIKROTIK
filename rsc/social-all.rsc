@@ -1,4 +1,4 @@
-:log info "HashTik-APP-SOCIAL-ALL: Starting sync (114 domains + 184 CIDRs | Built 2026-12-29 07:50:10 UTC+3)...";
+:log info "HashTik-APP-SOCIAL-ALL: Starting sync (114 domains + 184 CIDRs | Built 2026-12-30 06:40:55 UTC+3)...";
 /ip firewall address-list remove [find list="APP-SOCIAL-ALL-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address="facebook.com" comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-SOCIAL-ALL-TMP address="www.facebook.com" comment="HashTik-APP-SOCIAL-ALL-TMP"; } on-error={};
