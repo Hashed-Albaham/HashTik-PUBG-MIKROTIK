@@ -1,4 +1,4 @@
-:log info "HashTik-APP-TELEGRAM: Starting sync (14 domains + 8 CIDRs | Built 2026-12-30 06:40:55 UTC+3)...";
+:log info "HashTik-APP-TELEGRAM: Starting sync (14 domains + 8 CIDRs | Built 2026-12-31 06:49:21 UTC+3)...";
 /ip firewall address-list remove [find list="APP-TELEGRAM-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-TELEGRAM-TMP address="telegram.org" comment="HashTik-APP-TELEGRAM-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-TELEGRAM-TMP address="web.telegram.org" comment="HashTik-APP-TELEGRAM-TMP"; } on-error={};

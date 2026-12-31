@@ -1,4 +1,4 @@
-:log info "HashTik-APP-FACEBOOK: Starting sync (25 domains + 0 CIDRs | Built 2026-12-30 06:40:55 UTC+3)...";
+:log info "HashTik-APP-FACEBOOK: Starting sync (25 domains + 0 CIDRs | Built 2026-12-31 06:49:21 UTC+3)...";
 /ip firewall address-list remove [find list="APP-FACEBOOK-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-FACEBOOK-TMP address="facebook.com" comment="HashTik-APP-FACEBOOK-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-FACEBOOK-TMP address="www.facebook.com" comment="HashTik-APP-FACEBOOK-TMP"; } on-error={};

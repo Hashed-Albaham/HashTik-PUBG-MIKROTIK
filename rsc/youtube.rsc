@@ -1,4 +1,4 @@
-:log info "HashTik-APP-YOUTUBE: Starting sync (21 domains + 56 CIDRs | Built 2026-12-30 06:40:55 UTC+3)...";
+:log info "HashTik-APP-YOUTUBE: Starting sync (21 domains + 56 CIDRs | Built 2026-12-31 06:49:21 UTC+3)...";
 /ip firewall address-list remove [find list="APP-YOUTUBE-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-YOUTUBE-TMP address="youtube.com" comment="HashTik-APP-YOUTUBE-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-YOUTUBE-TMP address="www.youtube.com" comment="HashTik-APP-YOUTUBE-TMP"; } on-error={};
