@@ -1,4 +1,4 @@
-:log info "HashTik-APP-TIKTOK: Starting sync (25 domains + 120 CIDRs | Built 2027-01-01 06:57:11 UTC+3)...";
+:log info "HashTik-APP-TIKTOK: Starting sync (25 domains + 120 CIDRs | Built 2027-01-02 06:38:14 UTC+3)...";
 /ip firewall address-list remove [find list="APP-TIKTOK-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address="tiktok.com" comment="HashTik-APP-TIKTOK-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-TIKTOK-TMP address="www.tiktok.com" comment="HashTik-APP-TIKTOK-TMP"; } on-error={};

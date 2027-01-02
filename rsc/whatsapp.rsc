@@ -1,4 +1,4 @@
-:log info "HashTik-APP-WHATSAPP: Starting sync (15 domains + 0 CIDRs | Built 2027-01-01 06:57:11 UTC+3)...";
+:log info "HashTik-APP-WHATSAPP: Starting sync (15 domains + 0 CIDRs | Built 2027-01-02 06:38:14 UTC+3)...";
 /ip firewall address-list remove [find list="APP-WHATSAPP-TMP" dynamic=no];
 :do { /ip firewall address-list add list=APP-WHATSAPP-TMP address="whatsapp.com" comment="HashTik-APP-WHATSAPP-TMP"; } on-error={};
 :do { /ip firewall address-list add list=APP-WHATSAPP-TMP address="www.whatsapp.com" comment="HashTik-APP-WHATSAPP-TMP"; } on-error={};
